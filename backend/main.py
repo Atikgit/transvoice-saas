@@ -9,7 +9,7 @@ from storage import get_presigned_url
 
 # Firebase Admin Imports
 import firebase_admin
-from firebase_admin import credentials, auth
+from firebase_admin import auth
 
 from celery_worker import process_video_task, celery_app
 from celery.result import AsyncResult
@@ -17,9 +17,9 @@ from celery.result import AsyncResult
 load_dotenv()
 
 # ১. Firebase Admin Initialize করা
-if not firebase_admin._apps:
-    cred = credentials.Certificate("serviceAccountKey.json") # আপনার JSON ফাইলের নাম
-    firebase_admin.initialize_app(cred)
+# if not firebase_admin._apps:
+  #  cred = credentials.Certificate("serviceAccountKey.json") # আপনার JSON ফাইলের নাম
+  #  firebase_admin.initialize_app(cred)
 
 app = FastAPI()
 
