@@ -2,26 +2,37 @@ import os
 import json
 import firebase_admin
 from firebase_admin import credentials, auth, storage
+from dotenv import load_dotenv
 
-# Firebase App Initialize (যাতে বারবার ইনিশিয়ালাইজ না হয়)
+# এনভায়রনমেন্ট ভেরিয়েবল লোড করা (লোকাল পিসির জন্য)
+load_dotenv()
+
 if not firebase_admin._apps:
-    # ১. লোকাল ডেভেলপমেন্ট (পিসিতে ফাইল খুঁজবে)
-    if os.path.exists("serviceAccountKey.json"):
-        cred = credentials.Certificate("serviceAccountKey.json")
-        print("✅ Firebase loaded from local serviceAccountKey.json")
+    # ডিবাগিং প্রিন্ট (লগে দেখার জন্য)
+    print("🔄 Attempting to initialize Firebase...")
+
+    # ১. প্রথমে রেলওয়ে বা এনভায়রনমেন্ট ভেরিয়েবল চেক করবে
+    firebase_json = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON")
     
-    # ২. প্রোডাকশন / রেলওয়ে সার্ভার (এনভায়রনমেন্ট ভেরিয়েবল খুঁজবে)
-    elif os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON"):
-        # JSON স্ট্রিং লোড করে ডিকশনারি বানানো হচ্ছে
-        service_account_info = json.loads(os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON"))
-        cred = credentials.Certificate(service_account_info)
-        print("✅ Firebase loaded from Environment Variable")
+    if firebase_json:
+        try:
+            print("✅ Found FIREBASE_SERVICE_ACCOUNT_JSON env var")
+            # JSON স্ট্রিং লোড করা
+            service_account_info = json.loads(firebase_json)
+            cred = credentials.Certificate(service_account_info)
+        except json.JSONDecodeError as e:
+            print(f"❌ JSON Error: {e}")
+            raise e
+    
+    # ২. যদি এনভায়রনমেন্ট না থাকে, তখন লোকাল ফাইল খুঁজবে
+    elif os.path.exists("serviceAccountKey.json"):
+        print("✅ Found local serviceAccountKey.json")
+        cred = credentials.Certificate("serviceAccountKey.json")
         
     else:
-        # যদি কিছুই না পায় তবে এরর দেবে
-        raise Exception("❌ Firebase credentials not found! Please check serviceAccountKey.json or FIREBASE_SERVICE_ACCOUNT_JSON env var.")
+        # যদি কিছুই না পায়
+        print("❌ Firebase credentials NOT found in ENV or Local file.")
+        raise FileNotFoundError("Could not verify Firebase credentials. Check Railway Variables.")
 
     firebase_admin.initialize_app(cred)
-
-# এক্সপোর্ট করা হচ্ছে যাতে অন্য ফাইলে ব্যবহার করা যায়
-# উদাহরণ: from firebase import auth
+    print("🚀 Firebase Initialized Successfully!")
