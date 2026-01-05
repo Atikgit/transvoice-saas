@@ -8,5 +8,3 @@ python-dotenv
 celery
 redis
 requests
-# CPU version of torch to save memory
-torch --index-url https://download.pytorch.org/whl/cpu
