@@ -25,10 +25,13 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://localhost:3000",  # আপনার লোকাল ফ্রন্টএন্ড
+        "https://transvoice-saas.vercel.app" # (ভবিষ্যতে যখন Vercel এ দেবেন)
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_credentials=True,
 )
 
 os.makedirs("temp", exist_ok=True)
