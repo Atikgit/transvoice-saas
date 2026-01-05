@@ -17,7 +17,7 @@ from celery.result import AsyncResult
 load_dotenv()
 
 # ১. Firebase Admin Initialize করা
-# if not firebase_admin._apps:
+ if not firebase_admin._apps:
   #  cred = credentials.Certificate("serviceAccountKey.json") # আপনার JSON ফাইলের নাম
   #  firebase_admin.initialize_app(cred)
 
