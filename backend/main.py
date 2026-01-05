@@ -8,11 +8,11 @@ from dotenv import load_dotenv
 from storage import get_presigned_url
 
 # Firebase Admin Imports
-import firebase_admin
+import firebase
 from firebase_admin import auth
 
-from celery_worker import process_video_task, celery_app
-from celery.result import AsyncResult
+from celery_worker import process_video_task
+from storage import get_presigned_url
 
 load_dotenv()
 
