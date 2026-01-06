@@ -1,9 +1,0 @@
-# এই ফাইলটি রেলওয়েকে বলে দেয় কি কি সফটওয়্যার লাগবে
-[phases.setup]
-# আমরা python3 এবং ffmpeg জোর করে ইন্সটল করছি
-nixPkgs = ["python310", "ffmpeg"]
-
-[phases.install]
-cmds = ["python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt"]
-
-# [start] কমান্ড আমরা দেব না, কারণ সেটি আমরা রেলওয়ের ড্যাশবোর্ড থেকে দিচ্ছি
